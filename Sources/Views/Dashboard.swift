@@ -29,13 +29,43 @@ struct Dashboard: View {
         }
       }
       .clipShape(RoundedRectangle(cornerRadius: 16))
-      Text(m.message).font(.headline)
+      if m.running && m.base == nil && !m.calibrating {
+        VStack(alignment: .leading, spacing: 10) {
+          HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "scope")
+              .font(.title2)
+              .foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 2) {
+              Text("Hora de definir sua postura").font(.headline)
+              Text(
+                "Sem uma postura de referência o Postura não acompanha. Enquadre o rosto e os ombros e inicie a calibração."
+              )
+              .font(.subheadline)
+              .foregroundStyle(.secondary)
+              .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+          }
+          Button("Iniciar calibração") { m.calibrate(inNotice: false) }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(m.dots.count != 3)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+      }
+      Text(m.message)
+        .font(m.calibrating ? .title3.weight(.semibold) : .headline)
+        .fixedSize(horizontal: false, vertical: true)
       HStack {
         if m.cameraAllowed {
           Button(m.running ? "Pausar câmera" : "Abrir câmera") { m.toggle() }
         }
-        Button(m.base == nil ? "Calibrar" : "Recalibrar") { m.calibrate(inNotice: false) }
-          .disabled(!m.running || m.dots.count != 3 || m.calibrating)
+        if m.base != nil {
+          Button("Recalibrar") { m.calibrate(inNotice: false) }
+            .disabled(!m.running || m.dots.count != 3 || m.calibrating)
+        }
         Spacer()
         Text("Hoje  ·  \(Int(m.total/60)) min  ·  \(Int(100*m.good/max(1,m.total)))% na referência")
           .font(.caption)

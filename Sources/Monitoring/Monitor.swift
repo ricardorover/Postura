@@ -102,7 +102,7 @@ import SwiftUI
     fromNotice = inNotice
     calibrating = true
     reset()
-    message = "Enquadre o rosto e os dois ombros."
+    message = "Enquadre o rosto e os dois ombros. Depois mantenha a postura que quer como referência."
   }
   func dismissNotice() {
     if fromNotice {
@@ -183,24 +183,31 @@ import SwiftUI
         return
       }
       reset()
-      message = "Enquadre um rosto e os dois ombros."
+      message =
+        base == nil || calibrating
+        ? "Para calibrar, deixe um rosto e os dois ombros bem visíveis na câmera."
+        : "Enquadre um rosto e os dois ombros."
       return
     }
     dots = r.points
     if dots.count == 1 && (calibrating || base == nil) {
       samples = []
-      message = "Mostre os dois ombros para calibrar."
+      message = "Ainda falta enquadrar os dois ombros para calibrar."
       return
     }
     if calibrating {
       if samples.isEmpty { start = now }
       samples.append(r.values)
-      message = "Mantenha a posição confortável por mais \(max(0,Int(ceil(5-now+start)))) s"
+      let left = max(0, Int(ceil(5 - now + start)))
+      message =
+        left == 0
+        ? "Salvando sua postura de referência…"
+        : "Mantenha essa postura confortável — salvando a referência em \(left) s"
       if now - start >= 5 && samples.count >= 5 {
         let measured = (0..<5).map { i in samples.map { $0[i] }.sorted()[samples.count / 2] }
         guard let valid = SavedValues.reference(measured) else {
           samples = []
-          message = "Ajuste o enquadramento para tentar novamente."
+          message = "Não deu para medir. Afaste ou aproxime um pouco e tente de novo."
           return
         }
         base = valid
@@ -209,12 +216,12 @@ import SwiftUI
         fromNotice = false
         calibrating = false
         samples = []
-        message = "Referência salva"
+        message = "Referência salva. O Postura vai comparar com essa postura."
       }
       return
     }
     guard let base else {
-      message = "Enquadramento pronto. Clique em Calibrar."
+      message = "Enquadramento ok. Inicie a calibração e segure uma postura confortável por 5 s."
       return
     }
     let prefs = UserDefaults.standard
