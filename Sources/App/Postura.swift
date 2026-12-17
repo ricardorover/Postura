@@ -6,13 +6,13 @@ import SwiftUI
   @Environment(\.openWindow) var openWindow
   init() { UserDefaults.standard.register(defaults: ["gain": 1.0, "delay": 20.0]) }
   var body: some Scene {
-    Window("Postura 0.16", id: "main") {
+    Window("Postura 0.17", id: "main") {
       Dashboard(m: m).onAppear {
         m.openMain = { [openWindow] in
           NSApp.activate(ignoringOtherApps: true)
           openWindow(id: "main")
           if let w = NSApp.windows.first(where: {
-            $0.identifier?.rawValue == "main" || $0.title == "Postura 0.16"
+            $0.identifier?.rawValue == "main" || $0.title == "Postura 0.17"
           }) {
             if w.isMiniaturized { w.deminiaturize(nil) }
             w.makeKeyAndOrderFront(nil)

@@ -134,22 +134,20 @@ import SwiftUI
     }
     guard !requesting, suspension.reasons.isEmpty else { return }
     requesting = true
-    AVCaptureDevice.requestAccess(for: .video) { [weak self] ok in
-      Task { @MainActor in
-        guard let self else { return }
-        self.requesting = false
-        guard self.suspension.reasons.isEmpty else { return }
-        guard ok else {
-          self.message =
-            "Permita o acesso em Ajustes do Sistema → Privacidade e Segurança → Câmera."
-          return
-        }
-        self.recovery = Recovery()
-        self.running = true
-        self.last = ProcessInfo.processInfo.systemUptime
-        self.message = "Iniciando câmera…"
-        self.camera.run(true)
+    Task {
+      let ok = await AVCaptureDevice.requestAccess(for: .video)
+      self.requesting = false
+      guard self.suspension.reasons.isEmpty else { return }
+      guard ok else {
+        self.message =
+          "Permita o acesso em Ajustes do Sistema → Privacidade e Segurança → Câmera."
+        return
       }
+      self.recovery = Recovery()
+      self.running = true
+      self.last = ProcessInfo.processInfo.systemUptime
+      self.message = "Iniciando câmera…"
+      self.camera.run(true)
     }
   }
   func update(_ image: CGSize?, _ reading: Reading?) {
