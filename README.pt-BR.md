@@ -1,0 +1,33 @@
+# Postura
+
+[English](README.md) · [Privacidade](PRIVACY.md) · [Segurança](SECURITY.md) · [Contribuir](CONTRIBUTING.md)
+
+O Postura compara a posição do rosto e dos ombros com uma referência escolhida por você. A análise roda no Mac com Apple Vision, sem conta, servidor ou dependências de terceiros.
+
+## Compilar e executar
+
+Requer macOS 15 ou posterior e Swift 6.1 ou superior, pelo Xcode ou pelas ferramentas de linha de comando. Testado em Apple Silicon. No Terminal, dentro da pasta do projeto, execute
+
+```sh
+./test.sh
+./build.sh
+open .build/Postura.app
+```
+
+A assinatura é local. Binários baixados não são notarizados e o Gatekeeper pode bloquear. Nesse caso, compile a partir do código. Execute `./release.sh` para testar e gerar o pacote com o aplicativo e o código correspondente.
+
+## Primeiro uso
+
+1. Clique em **Iniciar câmera** e permita o acesso. Enquadre um rosto e os dois ombros.
+2. Clique em **Calibrar** e mantenha uma posição confortável por cinco segundos. Recalibre se mudar a inclinação da tela.
+3. Ajuste a sensibilidade e o tempo de alerta. Fechar a janela mantém o app ativo. Use **Pausar** na barra de menus para parar a câmera.
+
+Verde (75 a 100) indica proximidade da referência. Amarelo (65 a 74) é a faixa intermediária. Vermelho (0 a 64) dispara um alerta após o atraso escolhido. Ao voltar ao verde, o aviso permanece por dois segundos. Se os ombros sumirem, a estimativa passa a usar só o rosto após uma breve transição.
+
+Luz, enquadramento e obstruções afetam a pontuação. Ela mede a semelhança com a referência e não avalia diretamente o alinhamento da coluna. O aplicativo não é um dispositivo médico.
+
+## Licença
+
+Copyright © 2026 Postura Contributors. GNU GPL versão 3 exclusivamente (SPDX `GPL-3.0-only`). Distribuído sem garantia. Consulte [LICENSE](LICENSE).
+
+Antes da integração, cada autor externo precisa aceitar o [CLA individual](CLA.md), que concede ao mantenedor direitos adicionais de sublicenciamento comercial e proprietário.
