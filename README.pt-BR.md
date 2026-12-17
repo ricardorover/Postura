@@ -18,9 +18,9 @@ A assinatura é local. Binários baixados não são notarizados e o Gatekeeper p
 
 ## Primeiro uso
 
-1. Clique em **Iniciar câmera** e permita o acesso. Enquadre um rosto e os dois ombros.
+1. Ao abrir, o app tenta ligar a câmera. Se pedir permissão, use **Permitir câmera** na prévia. Enquadre um rosto e os dois ombros.
 2. Clique em **Calibrar** e mantenha uma posição confortável por cinco segundos. Recalibre se mudar a inclinação da tela.
-3. Ajuste a sensibilidade e o tempo de alerta. Fechar a janela mantém o app ativo. Use **Pausar** na barra de menus para parar a câmera.
+3. Em **Configurações**, ajuste sensibilidade e tempo de alerta se precisar. Fechar a janela mantém o app ativo. Use **Pausar câmera** ao lado de Calibrar (ou na barra de menus) para parar a captura.
 
 Verde (75 a 100) indica proximidade da referência. Amarelo (65 a 74) é a faixa intermediária. Vermelho (0 a 64) dispara um alerta após o atraso escolhido. Ao voltar ao verde, o aviso permanece por dois segundos. Se os ombros sumirem, a estimativa passa a usar só o rosto após uma breve transição.
 

@@ -18,9 +18,9 @@ The build is signed locally. Downloaded binaries are not notarized and Gatekeepe
 
 ## First session
 
-1. Click **Iniciar câmera** and allow camera access. Frame one face and both shoulders.
+1. On open, the app tries to start the camera. If permission is needed, use **Permitir câmera** on the preview. Frame one face and both shoulders.
 2. Choose **Calibrar** and hold a comfortable position for five seconds. Recalibrate if you move the screen.
-3. Adjust **Sensibilidade** and **Alertar após**. Use **Pausar** to stop the camera. Closing the window leaves the menu bar app running.
+3. Under **Configurações**, adjust sensitivity and alert delay if needed. Use **Pausar câmera** next to Calibrar (or in the menu bar) to stop capture. Closing the window leaves the menu bar app running.
 
 Green (75–100) means near the reference. Yellow (65–74) is an intermediate range. Red (0–64) triggers an alert after the selected delay. A return to green clears the alert after two seconds. A face-only estimate loses shoulder information after a short grace period. Camera angle, occlusion and lighting affect results. The score measures similarity, not spinal alignment. This is not a medical device.
 

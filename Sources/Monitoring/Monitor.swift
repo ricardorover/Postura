@@ -42,10 +42,12 @@ import SwiftUI
     }
   }
   @Published var running = false
+  @Published private(set) var cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
   @Published var frame: CGSize?
   @Published var dots: [CGPoint] = []
-  @Published var message = "Inicie a câmera para ajustar o enquadramento."
+  @Published var message = "Permita o acesso à câmera para começar."
   @Published var score: Int?
+  var cameraAllowed: Bool { cameraStatus == .authorized }
   @Published var calibrating = false
   var memory = TrackingMemory()
   var openMain: (() -> Void)?
@@ -122,20 +124,31 @@ import SwiftUI
     if !calibrating { fromNotice = false }
     if !fromNotice { panel?.orderOut(nil) }
   }
+  func refreshCameraStatus() {
+    cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
+  }
+  func ensureCamera() {
+    guard !running else { return }
+    startCamera()
+  }
   func toggle() {
-    if running {
-      running = false
-      calibrating = false
-      reset()
-      frame = nil
-      camera.run(false)
-      message = "Câmera pausada"
-      return
-    }
-    guard !requesting, suspension.reasons.isEmpty else { return }
+    if running { pauseCamera() } else { startCamera() }
+  }
+  func pauseCamera() {
+    guard running else { return }
+    running = false
+    calibrating = false
+    reset()
+    frame = nil
+    camera.run(false)
+    message = "Câmera pausada"
+  }
+  func startCamera() {
+    guard !running, !requesting, suspension.reasons.isEmpty else { return }
     requesting = true
     Task {
       let ok = await AVCaptureDevice.requestAccess(for: .video)
+      self.refreshCameraStatus()
       self.requesting = false
       guard self.suspension.reasons.isEmpty else { return }
       guard ok else {

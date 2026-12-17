@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import SwiftUI
 
-func badge(_ score: Int?) -> NSImage {
+func menuBarBadge(_ score: Int?) -> NSImage {
   let color = [NSColor.lightGray, .systemRed, .systemYellow, .systemGreen][band(score)]
   let image = NSImage(size: NSSize(width: 48, height: 20), flipped: false) { rect in
     let path = NSBezierPath(roundedRect: rect.insetBy(dx: 0, dy: 1), xRadius: 6, yRadius: 6)
