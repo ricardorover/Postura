@@ -9,6 +9,7 @@ app=$(mktemp -d .build/app.XXXXXXXX)/Postura.app
 bin=$(dirname "$app")
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Resources/Info.plist "$app/Contents/"
+cp Resources/AppIcon.icns "$app/Contents/Resources/"
 cp LICENSE PRIVACY.md "$app/Contents/Resources/"
 for arch in arm64 x86_64; do
   swiftc -swift-version 6 -parse-as-library \

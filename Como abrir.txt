@@ -1,0 +1,21 @@
+Como abrir
+
+Ainda não temos aprovação da Apple para esse app. A primeira abertura é bloqueada, e o botão para liberar só aparece depois dessa tentativa.
+
+1. Arraste o Postura para Aplicativos.
+2. Abra o Postura. Se o macOS disser que não conseguiu verificar o desenvolvedor, feche o aviso.
+3. Clique em “Abrir Ajustes de Segurança” neste disco (ou vá em Ajustes do Sistema → Privacidade e Segurança), role até Segurança e clique em Abrir Mesmo Assim.
+4. Confirme com a senha do Mac ou com o Touch ID.
+
+A partir daí o app abre normalmente.
+
+How to open
+
+We do not have Apple approval for this app yet. The first launch is blocked, and the button to allow it appears only after that attempt.
+
+1. Drag Postura to Applications.
+2. Open Postura. If macOS says it cannot verify the developer, dismiss the alert.
+3. Open “Abrir Ajustes de Segurança” on this disk (or go to System Settings → Privacy & Security), scroll to Security, and click Open Anyway.
+4. Confirm with your Mac password or Touch ID.
+
+The app opens normally after that.
