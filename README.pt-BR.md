@@ -31,3 +31,11 @@ Luz, enquadramento e obstruções afetam a pontuação. Ela mede a semelhança c
 Copyright © 2026 Postura Contributors. GNU GPL versão 3 exclusivamente (SPDX `GPL-3.0-only`). Distribuído sem garantia. Consulte [LICENSE](LICENSE).
 
 Antes da integração, cada autor externo precisa aceitar o [CLA individual](CLA.md), que concede ao mantenedor direitos adicionais de sublicenciamento comercial e proprietário.
+
+## Próximos passos
+
+Três planos, ainda sem implementação.
+
+- [Tracking](docs/tracking.md). Sinais mais ricos de rosto e tronco superior, score por componente e feedback mais claro (cabeça / ombros / distância) — ainda por semelhança com a referência, sem ser dispositivo médico.
+- [Multiplataforma](docs/multiplataforma.md). O app nativo do Mac continua. Uma versão à parte começa pelo Windows, depois de comparar Vision e MediaPipe neste Mac.
+- [Bateria](docs/bateria.md). Medir a versão atual antes de mudar a captura. Depois, um painel de diagnóstico local e modos de captura, com preferência pelo adaptativo. Meta inicial: menos de 2 pontos percentuais de bateria por hora, se a medição mostrar que isso cabe.

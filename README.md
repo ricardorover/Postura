@@ -29,3 +29,11 @@ Green (75–100) means near the reference. Yellow (65–74) is an intermediate r
 Copyright © 2026 Postura Contributors. GNU GPL version 3 only (SPDX `GPL-3.0-only`). Distributed without warranty. See [LICENSE](LICENSE).
 
 External contributors must accept the [individual CLA](CLA.md) before merge. It grants additional commercial and proprietary sublicensing rights to the maintainer.
+
+## Next steps
+
+Three plans, not built yet. The write-ups are in Portuguese.
+
+- [Tracking](docs/tracking.md). Richer face and upper-body signals, per-component scores and clearer feedback (head / shoulders / distance) — still similarity-based and not a medical device.
+- [Multiplatform](docs/multiplataforma.md). The native Mac app stays. A separate app starts on Windows, after a Vision versus MediaPipe test on this Mac.
+- [Battery](docs/bateria.md). Measure this version first. Then a local diagnostic panel and capture modes, with adaptive as the preferred mode. Initial goal: under 2 extra percentage points of battery per hour, if the measurement shows that is realistic.
