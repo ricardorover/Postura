@@ -14,7 +14,7 @@ Requer macOS 15 ou posterior e Swift 6.1 ou superior, pelo Xcode ou pelas ferram
 open .build/Postura.app
 ```
 
-A assinatura é local. Binários baixados não são notarizados e o Gatekeeper pode bloquear. Nesse caso, compile a partir do código. Execute `./release.sh` para testar e gerar o pacote com o aplicativo e o código correspondente.
+A assinatura é local. Binários baixados não são notarizados e o Gatekeeper pode bloquear. Nesse caso, compile a partir do código. Com o [create-dmg](https://github.com/create-dmg/create-dmg) instalado (`brew install create-dmg`), execute `./release.sh` para testar e gerar um ZIP (app + código correspondente) e um DMG (arraste o app para Aplicativos).
 
 ## Primeiro uso
 

@@ -134,19 +134,21 @@ import SwiftUI
     }
     guard !requesting, suspension.reasons.isEmpty else { return }
     requesting = true
-    AVCaptureDevice.requestAccess(for: .video) { ok in
-      DispatchQueue.main.async { [self] in
-        requesting = false
-        guard suspension.reasons.isEmpty else { return }
+    AVCaptureDevice.requestAccess(for: .video) { [weak self] ok in
+      Task { @MainActor in
+        guard let self else { return }
+        self.requesting = false
+        guard self.suspension.reasons.isEmpty else { return }
         guard ok else {
-          message = "Permita o acesso em Ajustes do Sistema → Privacidade e Segurança → Câmera."
+          self.message =
+            "Permita o acesso em Ajustes do Sistema → Privacidade e Segurança → Câmera."
           return
         }
-        recovery = Recovery()
-        running = true
-        last = ProcessInfo.processInfo.systemUptime
-        message = "Iniciando câmera…"
-        camera.run(true)
+        self.recovery = Recovery()
+        self.running = true
+        self.last = ProcessInfo.processInfo.systemUptime
+        self.message = "Iniciando câmera…"
+        self.camera.run(true)
       }
     }
   }

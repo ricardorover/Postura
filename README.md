@@ -14,7 +14,7 @@ Requires macOS 15 or later and Swift 6.1 or later from Xcode or Command Line Too
 open .build/Postura.app
 ```
 
-The build is signed locally. Downloaded binaries are not notarized and Gatekeeper may block them. You can build from the included source. Run `./release.sh` to test and package the app with its matching source.
+The build is signed locally. Downloaded binaries are not notarized and Gatekeeper may block them. You can build from the included source. With [create-dmg](https://github.com/create-dmg/create-dmg) installed (`brew install create-dmg`), run `./release.sh` to test and produce a ZIP (app + matching source) and a DMG (drag the app to Applications).
 
 ## First session
 
