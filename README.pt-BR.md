@@ -6,7 +6,7 @@ O Postura compara a posição do rosto e dos ombros com uma referência escolhid
 
 ## Compilar e executar
 
-Requer macOS 15 ou posterior e Swift 6.1 ou superior, pelo Xcode ou pelas ferramentas de linha de comando. Testado em Apple Silicon. No Terminal, dentro da pasta do projeto, execute
+Requer macOS 15 ou posterior e Swift 6.1 ou superior, pelo Xcode ou pelas ferramentas de linha de comando. O `./build.sh` gera um binário universal (Apple Silicon e Intel). No Terminal, dentro da pasta do projeto, execute
 
 ```sh
 ./test.sh

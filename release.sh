@@ -8,7 +8,7 @@ command -v create-dmg >/dev/null || {
 mkdir -p .build
 stage=$(mktemp -d .build/release.XXXXXXXX)
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
-name="Postura-$version-$(uname -m)"
+name="Postura-$version-universal"
 root="$stage/$name"
 src="$root/Source"
 mkdir -p "$src/.github/workflows" "$src/Resources" "$src/Tests"

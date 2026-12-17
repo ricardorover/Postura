@@ -6,7 +6,7 @@ A macOS menu bar app that compares your face and shoulder positions with a refer
 
 ## Build and run
 
-Requires macOS 15 or later and Swift 6.1 or later from Xcode or Command Line Tools. Tested on Apple Silicon. From the project directory run
+Requires macOS 15 or later and Swift 6.1 or later from Xcode or Command Line Tools. `./build.sh` produces a universal binary (Apple Silicon and Intel). From the project directory run
 
 ```sh
 ./test.sh
