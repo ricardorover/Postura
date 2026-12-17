@@ -14,7 +14,8 @@ src="$root/Source"
 mkdir -p "$src/.github/workflows" "$src/Resources" "$src/Tests"
 cp LICENSE README.md README.pt-BR.md CONTRIBUTING.md CLA.md PRIVACY.md SECURITY.md build.sh test.sh release.sh .gitignore "$src/"
 cp .github/pull_request_template.md "$src/.github/"
-cp .github/workflows/ci.yml "$src/.github/workflows/"
+cp .github/workflows/ci.yml .github/workflows/release.yml "$src/.github/workflows/"
+cp -R docs "$src/"
 cp Resources/Info.plist "$src/Resources/"
 cp Tests/*.swift "$src/Tests/"
 for file in Sources/*/*.swift; do
@@ -31,7 +32,12 @@ mv "$stage/$name.zip" .build/
 dmg_stage=$(mktemp -d .build/dmg.XXXXXXXX)
 cp -R "$root/Postura.app" "$dmg_stage/"
 rm -f ".build/$name.dmg"
+layout=()
+if [[ -n "${CI:-}" ]]; then
+  layout=(--skip-jenkins)
+fi
 create-dmg \
+  "${layout[@]}" \
   --volname "Postura" \
   --window-pos 200 120 \
   --window-size 540 380 \

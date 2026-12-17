@@ -1,0 +1,35 @@
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: brew install create-dmg
+      - run: ./release.sh
+      - name: Publicar ZIP e DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
+          tag="v$version"
+          if existing=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" --jq .object.sha 2>/dev/null); then
+            if [[ "$existing" == "$GITHUB_SHA" ]]; then
+              echo "$tag already published for this commit"
+              exit 0
+            fi
+            echo "$tag already points at $existing. Bump CFBundleShortVersionString." >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            ".build/Postura-$version-universal.dmg" \
+            ".build/Postura-$version-universal.zip" \
+            --title "Postura $version" \
+            --target "$GITHUB_SHA"
